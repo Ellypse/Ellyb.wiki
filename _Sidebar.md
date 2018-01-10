@@ -3,7 +3,7 @@
 - Tools
   - [Assertions](https://github.com/Ellypse/Ellyb/wiki/Assertions)
   - [Color](https://github.com/Ellypse/Ellyb/wiki/Color)
-  - ColorManager
+  - [ColorManager](https://github.com/Ellypse/Ellyb/wiki/ColorManager)
 - UI
   - [Cursor](https://github.com/Ellypse/Ellyb/wiki/Cursor)
   - [EditBoxes](https://github.com/Ellypse/Ellyb/wiki/EditBoxes)
