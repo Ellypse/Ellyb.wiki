@@ -4,6 +4,8 @@
   - [Assertions](https://github.com/Ellypse/Ellyb/wiki/Assertions)
   - [Color](https://github.com/Ellypse/Ellyb/wiki/Color)
   - [ColorManager](https://github.com/Ellypse/Ellyb/wiki/ColorManager)
+  - [GameEvents](https://github.com/Ellypse/Ellyb/wiki/GameEvents)
+  - [System](https://github.com/Ellypse/Ellyb/wiki/System)
 - UI
   - [Cursor](https://github.com/Ellypse/Ellyb/wiki/Cursor)
   - [EditBoxes](https://github.com/Ellypse/Ellyb/wiki/EditBoxes)
