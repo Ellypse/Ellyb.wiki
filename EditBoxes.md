@@ -1,25 +1,32 @@
-# Templates
+## makeReadOnly(editBox)
 
-## Ellyb_EditBoxTemplate
-
-This templates provides basic behavior for an EditBox via Frame attributes:
-
-* Read-only: prevents the user from editing an EditBox by giving it a `readOnly` attribute set to `true`.
-* Select text on focus: automatically select all text in the EditBox when it gains focus by giving it a `selectTextOnFocus` set to `true`.
-
-```xml
-<EditBox inherits="Ellyb_EditBoxTemplate">
-    <Attributes>
-        <Attribute name="selectTextOnFocus" type="boolean" value="true" />
-        <Attribute name="readOnly" type="boolean" value="true" />
-    </Attributes>
-</EditBox>
-```
-
-**Note:** The `Ellyb_EditBoxTemplate` mixin provides easily accessible methods to set the attributes.
+Makes an EditBox read-only. Hooks the `OnTextChanged` script and prevents changes made by the user to the text.
 
 ```lua
-local myEditBox = CreateFrame("EditBox", nil, "Ellyb_EditBoxTemplate");
-myEditBox:SetReadOnly();
-myEditBox:SetSelectTextOnFocus(false);
+Ellyb.EditBoxes.makeReadOnly(MyEditBox)
+MyEditBox:SetText("Pouic") -- We can still programmatically change the text, only user changes are prevented
+```
+
+## selectAllTextOnFocus(editBox)
+
+Hooks the `OnEditFocusGained` script to automatically select the EditBox's text when it gains focus.
+
+```lua
+Ellyb.EditBoxes.selectAllTextOnFocus(MyEditBox)
+```
+
+## looseFocusOnEscape(editBox)
+
+Hooks the `OnEscapePressed` script to lose the focus when the escape key is pressed.
+
+```lua
+Ellyb.EditBoxes.looseFocusOnEscape(MyEditBox)
+```
+
+## setupTabKeyNavigation(...)
+
+Setup keyboard navigation inside a list of EditBoxes using the tab key to go forward and shift-tab to go backward. The navigation cycles through, pressing the tab key while focusing the last EditBox in the list will give focus to the first EditBox in the list.
+
+```lua
+Ellyb.EditBoxes.setupTabKeyNavigation(MyEditBox, MyOtherEditBox, MyThirdEditBox, MyLastEditBox)
 ```
