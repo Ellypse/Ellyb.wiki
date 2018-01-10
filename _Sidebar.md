@@ -1,8 +1,8 @@
 - Internals
   - [Class](https://github.com/Ellypse/Ellyb/wiki/Class)
 - Tools
-  - Assertions
-  - Color
+  - [Assertions](https://github.com/Ellypse/Ellyb/wiki/Assertions)
+  - [Color](https://github.com/Ellypse/Ellyb/wiki/Color)
   - ColorManager
 - UI
   - [Cursor](https://github.com/Ellypse/Ellyb/wiki/Cursor)
