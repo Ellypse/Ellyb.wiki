@@ -1,0 +1,208 @@
+The Color model provides methods to handle colors and colored text.
+
+## Color(red, green, blue, [alpha]) or Color(colorCode) or Color(colorTable)
+
+Constructor. Used to create a new Color.
+
+```lua
+local red = Ellyb.Color(1, 0, 0);
+local yellow = Ellyb.Color(255, 255, 0);
+local grey = Ellyb.Color("#CCC");
+local purple = Ellyb.Color({ r = 1, g = 0, b = 1});
+```
+ 
+## __tostring()
+
+Get a text representation of the Color: the hexadecimal code of the Color, colored using [UI escape sequences].
+
+```lua
+local red = Ellyb.Color(1, 0 ,0);
+print(red); -- #FF0000
+```
+
+## __call(text)
+
+The Color itself can be called directly as a shortcut to [Color:WrapTextInColorCode(text) 
+](#wraptextincolorcodetext)
+
+```lua
+local red = Ellyb.Color("#FF0000");
+local redText = red("My colored text");
+```
+
+## IsEqualTo(colorB)
+
+Check if a color is equal to another color.
+
+```lua
+local red = Ellyb.Color("#FF0000");
+local otherRed = Ellyb.Color(1, 0, 0);
+local blue = Ellyb.Color(0, 0, 1);
+
+red:IsEqualTo(otherRed); -- true
+red:IsEqualTo(blue); -- false
+```
+
+## GetRed()
+
+Returns the red value of the color.
+
+```lua
+local color = Ellyb.Color("#FF0000");
+local red = color:GetRed(); -- 1 
+```
+
+## GetGreen()
+
+Returns the green value of the color.
+
+```lua
+local color = Ellyb.Color("#00FF00");
+local green = color:GetGreen(); -- 1 
+```
+
+## GetBlue()
+
+Returns the blue value of the color.
+
+```lua
+local color = Ellyb.Color("#0000FF");
+local blue = color:GetBlue(); -- 1 
+```
+
+## GetAlpha()
+
+Returns the alpha value of the color.
+
+```lua
+local color = Ellyb.Color("#FF0000");
+local alpha = color:GetAlpha(); -- 1 
+```
+
+## GetRGB()
+
+Returns the red, green and blue color values.
+
+```lua
+local color = Ellyb.Color(123, 202, 198);
+local red, green, blue = color:getRGB(); -- 0.482352941, 0.792156863, 0.776470588  
+```
+
+## GetRGBA()
+
+Returns the red, green, blue and alpha color values.
+
+```lua
+local color = Ellyb.Color(123, 202, 198);
+local red, green, blue, alpha = color:getRGBA(); -- 0.482352941, 0.792156863, 0.776470588, 1  
+```
+
+## GetRGBAsBytes()
+
+Returns the red, green and blue color values using 0-255 based values.
+
+```lua
+local color = Ellyb.Color("#C8A2C8");
+local red, green, blue = color:getRGBA(); -- 200, 162, 200  
+```
+
+## GetRGBAAsBytes()
+
+Returns the red, green, blue and alpha color values using 0-255 based values.
+
+```lua
+local color = Ellyb.Color("#C8A2C8");
+local red, green, blue, alpha = color:getRGBA(); -- 200, 162, 200, 255  
+```
+
+## SetRed(red)
+
+Set the red color value.
+
+```lua
+local red = Ellyb.Color(0, 0, 0);
+red:SetRed(1);
+```
+
+## SetGreen(green)
+
+Set the green color value.
+
+```lua
+local green = Ellyb.Color(0, 0, 0);
+green:SetGreen(1);
+```
+
+## SetBlue(blue)
+
+Set the blue color value.
+
+```lua
+local blue = Ellyb.Color(0, 0, 0);
+blue:SetBlue(1);
+```
+
+## SetAlpha(alpha)
+
+Set the alpha color value.
+
+```lua
+local alpha = Ellyb.Color(0, 0, 0);
+alpha:SetAlpha(0.5);
+```
+
+## SetRGBA(red, green, blue, alpha)
+
+Set the red, green, blue and alpha color values.
+
+```lua
+local color = Ellyb.Color(0, 0, 0);
+color:SetRGBA(0.6, 1, 0.75, 1)
+```
+
+## Freeze()
+
+Freeze a Color so that it cannot be mutated in the future. No changes can be made to the Color values, calling setters will silently fail. A color cannot be unfrozen.
+
+_`Color:Freeze()` return the Color itself so that it can be used in a declaration statement._
+
+```lua
+local color = Ellyb.Color("#FF0000");
+print(color:GetRed()); -- 1
+color:SetRed(0.5);
+print(color:GetRed()); -- 0.5
+color:Freeze();
+color:SetRed(0.3);
+print(color:GetRed()); -- 0.5
+```
+
+## Clone()
+
+Clone a Color, creates a new Color with the same color values. The new color is not frozen and can be mutated.
+
+```lua
+local CONSTANT_COLOR = Ellyb.Color("#FF0000"):Freeze();
+local myColor = CONSTANT_COLOR:Clone();
+myColor:setBlue(1);
+```
+
+## GenerateHexadecimalEllyb.Color([doNotIncludeAlpha])
+
+Generate an hexadecimal color code representing the red, green, blue and alpha values of the Color. By default the code will include the alpha channel as the first hexadecimal code. Pass `true` to the function to remove the alpha value.
+
+```lua
+local lilac = Ellyb.Color(200, 162, 200);
+print(lilac:GenerateHexadecimalEllyb.Color()) -- FFC8A2C8
+print("#" .. lilac:GenerateHexadecimalEllyb.Color(true)) -- #C8A2C8
+```
+
+## WrapTextInColorCode(text)
+
+Wraps a given text in the [UI escape sequences] necessary to have the text colored with the Color.
+
+_Note: You can call the color directly as a shortcut. See [`__call(text)`](#__calltext)_
+
+```lua
+local red = Ellyb.Color(1, 0, 0);
+print(red:WrapTextInColorCode("Red text"));
+```
