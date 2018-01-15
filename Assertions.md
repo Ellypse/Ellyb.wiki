@@ -1,6 +1,8 @@
 All of Assertions functions are used to check that something is conform to a specified rule. They will return true if the rule is true or false if it isn't. If it isn't, an error message will be generated using the information provided as a second return value. This is so the Assertions functions can be used in an `assert()` statement. The name of the variable has to be provided so that the error message generated is actually helpful.
 
-**Note: The assertions are actually only run if `Ellyb.DEBUG_MODE` is true. When not in `DEBUG_MODE` the assertions will be skipped and will always return true, to limit potential overhead.** 
+**Note: The assertions are actually only run if `Ellyb:IsDebugModeEnabled()` is true. When your instance of the library is not in debug mode (used `Ellyb:SetDebugMode(false)`) the assertions will be skipped and will always return true, to limit potential overhead.** 
+
+**This means you cannot rely on these assertions to check things as a routine!**
 
 ## isType(variable, expectedType, variableName)
 
