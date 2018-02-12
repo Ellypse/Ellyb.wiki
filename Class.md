@@ -142,8 +142,8 @@ Returns true if the object is an instance of the given class.
 ```lua
 local Cat = Ellyb.Class("Cat", Animal)
 local pouic = Cat()
-print(pouic.isInstanceOf(Cat)) -- true
-print(pouic.isInstanceOf(Animal)) -- true
+print(pouic:isInstanceOf(Cat)) -- true
+print(pouic:isInstanceOf(Animal)) -- true
 ```
 
 ## __tostring()
