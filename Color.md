@@ -186,14 +186,14 @@ local myColor = CONSTANT_COLOR:Clone();
 myColor:setBlue(1);
 ```
 
-## GenerateHexadecimalEllyb.Color([doNotIncludeAlpha])
+## GenerateHexadecimalColor([doNotIncludeAlpha])
 
 Generate an hexadecimal color code representing the red, green, blue and alpha values of the Color. By default the code will include the alpha channel as the first hexadecimal code. Pass `true` to the function to remove the alpha value.
 
 ```lua
 local lilac = Ellyb.Color(200, 162, 200);
-print(lilac:GenerateHexadecimalEllyb.Color()) -- FFC8A2C8
-print("#" .. lilac:GenerateHexadecimalEllyb.Color(true)) -- #C8A2C8
+print(lilac:GenerateHexadecimalColor()) -- FFC8A2C8
+print("#" .. lilac:GenerateHexadecimalColor(true)) -- #C8A2C8
 ```
 
 ## WrapTextInColorCode(text)
