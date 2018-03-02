@@ -85,7 +85,7 @@ Returns the red, green and blue color values.
 
 ```lua
 local color = Ellyb.Color(123, 202, 198);
-local red, green, blue = color:getRGB(); -- 0.482352941, 0.792156863, 0.776470588  
+local red, green, blue = color:GetRGB(); -- 0.482352941, 0.792156863, 0.776470588  
 ```
 
 ## GetRGBA()
@@ -94,7 +94,7 @@ Returns the red, green, blue and alpha color values.
 
 ```lua
 local color = Ellyb.Color(123, 202, 198);
-local red, green, blue, alpha = color:getRGBA(); -- 0.482352941, 0.792156863, 0.776470588, 1  
+local red, green, blue, alpha = color:GetRGBA(); -- 0.482352941, 0.792156863, 0.776470588, 1  
 ```
 
 ## GetRGBAsBytes()
@@ -103,7 +103,7 @@ Returns the red, green and blue color values using 0-255 based values.
 
 ```lua
 local color = Ellyb.Color("#C8A2C8");
-local red, green, blue = color:getRGBA(); -- 200, 162, 200  
+local red, green, blue = color:GetRGBAsBytes(); -- 200, 162, 200  
 ```
 
 ## GetRGBAAsBytes()
@@ -112,7 +112,25 @@ Returns the red, green, blue and alpha color values using 0-255 based values.
 
 ```lua
 local color = Ellyb.Color("#C8A2C8");
-local red, green, blue, alpha = color:getRGBA(); -- 200, 162, 200, 255  
+local red, green, blue, alpha = color:GetRGBAAsBytes(); -- 200, 162, 200, 255  
+```
+
+## GetRGBTable()
+
+Returns the red, green and blue color values in a table index by r, g and b.
+
+```lua
+local color = Ellyb.Color(123, 202, 198);
+local rgbTable = color:GetRGBTable(); -- { r = 0.482352941, g = 0.792156863, b = 0.776470588 }
+```
+
+## GetRGBATable()
+
+Returns the red, green, blue and alpha color values in a table index by r, g, b and a.
+
+```lua
+local color = Ellyb.Color(123, 202, 198, 255);
+local rgbaTable = color:GetRGBATable(); -- { r = 0.482352941, g = 0.792156863, b = 0.776470588, a = 1 }
 ```
 
 ## SetRed(red)
