@@ -198,7 +198,7 @@ print("#" .. lilac:GenerateHexadecimalColor(true)) -- #C8A2C8
 
 ## WrapTextInColorCode(text)
 
-Wraps a given text in the [UI escape sequences] necessary to have the text colored with the Color.
+Wraps a given text in the [UI escape sequences](http://wowwiki.wikia.com/wiki/UI_escape_sequences#Coloring) necessary to have the text colored with the Color.
 
 _Note: You can call the color directly as a shortcut. See [`__call(text)`](#__calltext)_
 
