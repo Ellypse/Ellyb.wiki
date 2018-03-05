@@ -13,7 +13,7 @@ local grey = Ellyb.Color("#CCC");
 local purple = Ellyb.Color({ r = 1, g = 0, b = 1});
 ```
 
-**Note:** The `Color(red, green, blue[, alpha])` signature accepts values in either a floating point range and a byte value range. The byte value range is deprecated; see [`Color.CreateFromRGBAAsBytes()`](#createfromrgbared-green-blue-alpha).
+**Note:** The `Color(red, green, blue[, alpha])` signature accepts values in either a floating point range and a byte value range. The byte value range is deprecated; see [`Color.CreateFromRGBAAsBytes()`](#createfromrgbaasbytesred-green-blue-alpha).
 
 # Static Methods
 
