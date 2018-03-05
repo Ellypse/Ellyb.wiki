@@ -1,6 +1,8 @@
 The Color model provides methods to handle colors and colored text.
 
-## Color(red, green, blue, [alpha]) or Color(colorCode) or Color(colorTable)
+# Constructor
+
+## Color(red, green, blue[, alpha]) or Color(colorCode) or Color(colorTable)
 
 Constructor. Used to create a new Color.
 
@@ -10,7 +12,41 @@ local yellow = Ellyb.Color(255, 255, 0);
 local grey = Ellyb.Color("#CCC");
 local purple = Ellyb.Color({ r = 1, g = 0, b = 1});
 ```
- 
+
+**Note:** The `Color(red, green, blue[, alpha])` signature accepts values in either a floating point range and a byte value range. The byte value range is deprecated; see `Color:CreateFromRGBAsBytes()`.
+
+# Static Methods
+
+## CreateFromRGBA(red, green, blue[, alpha])
+
+Constructs a new `Color` instance with the given RGBA values treated as floating point values in the range 0-1.
+
+```lua
+local mahogany = Ellyb.Color:CreateFromRGBA(0.75, 0.25, 0);
+```
+
+## CreateFromRGBAAsBytes(red, green, blue[, alpha])
+
+Constructs a new `Color` instance with the given RGBA values treated as byte values in the range 0-255.
+
+Unlike the class constructor, this static method is capable of constructing a `Color` correctly when the input values are all equal to 1.
+
+```lua
+local malachite = Ellyb.Color:CreateFromRGBAAsBytes(11, 218, 81);
+```
+
+## CreateFromHexa(colorCode)
+
+Constructs a new `Color` instance with the given RGBA hexadecimal color code in the form `#RGB`, `#RRGGBB`, or `#RRGGBBAA`.
+
+Any prefixing `#` or present `|c` UI escape sequence will be stripped automatically (see `ColorManager.hexaToNumber`).
+
+```lua
+local azure = Ellyb.Color:CreateFromHexa("#0080ff");
+```
+
+# Instance Methods
+
 ## __tostring()
 
 Get a text representation of the Color: the hexadecimal code of the Color, colored using [UI escape sequences].
