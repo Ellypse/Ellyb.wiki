@@ -13,7 +13,7 @@ local grey = Ellyb.Color("#CCC");
 local purple = Ellyb.Color({ r = 1, g = 0, b = 1});
 ```
 
-**Note:** The `Color(red, green, blue[, alpha])` signature accepts values in either a floating point range and a byte value range. The byte value range is deprecated; see `Color:CreateFromRGBAsBytes()`.
+**Note:** The `Color(red, green, blue[, alpha])` signature accepts values in either a floating point range and a byte value range. The byte value range is deprecated; see [`Color.CreateFromRGBAAsBytes()`](#createfromrgbared-green-blue-alpha).
 
 # Static Methods
 
@@ -39,7 +39,7 @@ local malachite = Ellyb.Color.CreateFromRGBAAsBytes(11, 218, 81);
 
 Constructs a new `Color` instance with the given RGBA hexadecimal color code in the form `#RGB`, `#RRGGBB`, or `#RRGGBBAA`.
 
-Any prefixing `#` or present `|c` UI escape sequence will be stripped automatically (see `ColorManager.hexaToNumber`).
+Any prefixing `#` or present `|c` UI escape sequence will be stripped automatically (see [`ColorManager.hexaToNumber`](https://github.com/Ellypse/Ellyb/wiki/ColorManager#hexatonumberhexadecimalcode)).
 
 ```lua
 local azure = Ellyb.Color.CreateFromHexa("#0080ff");
