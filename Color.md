@@ -22,7 +22,7 @@ local purple = Ellyb.Color({ r = 1, g = 0, b = 1});
 Constructs a new `Color` instance with the given RGBA values treated as floating point values in the range 0-1.
 
 ```lua
-local mahogany = Ellyb.Color:CreateFromRGBA(0.75, 0.25, 0);
+local mahogany = Ellyb.Color.CreateFromRGBA(0.75, 0.25, 0);
 ```
 
 ## CreateFromRGBAAsBytes(red, green, blue[, alpha])
@@ -32,7 +32,7 @@ Constructs a new `Color` instance with the given RGBA values treated as byte val
 Unlike the class constructor, this static method is capable of constructing a `Color` correctly when the input values are all equal to 1.
 
 ```lua
-local malachite = Ellyb.Color:CreateFromRGBAAsBytes(11, 218, 81);
+local malachite = Ellyb.Color.CreateFromRGBAAsBytes(11, 218, 81);
 ```
 
 ## CreateFromHexa(colorCode)
@@ -42,7 +42,7 @@ Constructs a new `Color` instance with the given RGBA hexadecimal color code in 
 Any prefixing `#` or present `|c` UI escape sequence will be stripped automatically (see `ColorManager.hexaToNumber`).
 
 ```lua
-local azure = Ellyb.Color:CreateFromHexa("#0080ff");
+local azure = Ellyb.Color.CreateFromHexa("#0080ff");
 ```
 
 # Instance Methods
